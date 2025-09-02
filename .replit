@@ -38,4 +38,34 @@ task = "shell.exec"
 args = "npm run dev"
 waitForPort = 5000
 
+[[workflows.workflow]]
+name = "Github"
+mode = "sequential"
+author = 47135962
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "git add . "
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "git commit -m \"Initial commit: Mahabharatha for Kids landing page\""
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "git push origin main"
+
+[[workflows.workflow]]
+name = "Label"
+mode = "sequential"
+author = 47135962
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "git config --global user.email \"techcrowdmy@gmail.com\""
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "git config --global user.name \"TECHCROWD\""
+
 [agent]
